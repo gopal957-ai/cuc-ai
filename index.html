@@ -5,20 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>CUC AI</title>
   <style>
-    :root {
-      --bg: #131314;
-      --surface: #1e1f20;
-      --surface-2: #282a2c;
-      --border: #333537;
-      --text: #e3e3e3;
-      --muted: #9aa0a6;
-      --accent: #a8c7fa;
-      --accent-ink: #062e6f;
-      --pro: #f9ab00;
-      --ok: #81c995;
-      --warn: #f28b82;
-    }
-
     * {
       box-sizing: border-box;
       margin: 0;
@@ -27,30 +13,26 @@
     }
 
     body {
-      background: var(--bg);
-      color: var(--text);
+      background: #131314;
+      color: #e3e3e3;
       min-height: 100vh;
-      line-height: 1.55;
+      line-height: 1.5;
     }
 
     header {
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      background: rgba(19, 19, 20, 0.94);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--border);
-      padding: 10px 16px;
+      background: #18191b;
+      border-bottom: 1px solid #333537;
+      padding: 10px 14px;
     }
 
     .header-inner {
-      max-width: 860px;
+      max-width: 820px;
       margin: 0 auto;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
     }
 
     .brand {
@@ -66,36 +48,36 @@
       height: 32px;
       border-radius: 8px;
       object-fit: cover;
-      border: 1px solid var(--border);
+      border: 1px solid #333537;
     }
 
     .header-meta {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
     }
 
     .tag {
       font-size: 12px;
-      color: var(--muted);
-      background: var(--surface);
-      border: 1px solid var(--border);
+      color: #c4c7c5;
+      background: #1e1f20;
+      border: 1px solid #333537;
       padding: 5px 10px;
       border-radius: 999px;
     }
 
     .tag.pro {
       color: #fdd663;
-      border-color: rgba(249, 171, 0, 0.45);
-      background: rgba(249, 171, 0, 0.08);
+      border-color: #b08924;
+      background: #2a2412;
     }
 
     button, select, input {
       font-size: 14px;
-      color: var(--text);
-      background: var(--surface);
-      border: 1px solid var(--border);
+      color: #e3e3e3;
+      background: #1e1f20;
+      border: 1px solid #3c4043;
       border-radius: 10px;
       padding: 8px 12px;
       outline: none;
@@ -103,56 +85,52 @@
 
     button {
       cursor: pointer;
-      font-weight: 500;
-    }
-
-    button:hover {
-      background: var(--surface-2);
-      border-color: #4a4d51;
-    }
-
-    .btn-accent {
-      background: var(--accent);
-      color: var(--accent-ink);
-      border-color: var(--accent);
       font-weight: 600;
     }
 
+    .btn-send {
+      background: #8ab4f8;
+      color: #0b1f44;
+      border: 1px solid #8ab4f8;
+      padding: 9px 16px;
+      border-radius: 10px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
     .btn-pro {
-      background: transparent;
+      background: #2a2412;
       color: #fdd663;
-      border-color: rgba(249, 171, 0, 0.5);
+      border: 1px solid #b08924;
     }
 
     main {
       max-width: 780px;
       margin: 0 auto;
-      padding: 20px 16px 40px;
+      padding: 16px 14px 36px;
     }
 
     .mode-bar {
       display: flex;
       gap: 6px;
-      border-bottom: 1px solid var(--border);
+      border-bottom: 1px solid #333537;
       padding-bottom: 10px;
-      margin-bottom: 20px;
-      overflow-x: auto;
+      margin-bottom: 16px;
     }
 
     .mode-btn {
-      background: transparent;
-      border: 1px solid transparent;
-      color: var(--muted);
+      background: #18191b;
+      color: #9aa0a6;
+      border: 1px solid #2c2e30;
       border-radius: 999px;
       padding: 7px 14px;
       font-size: 13px;
-      white-space: nowrap;
     }
 
     .mode-btn.active {
-      background: var(--surface);
-      color: var(--text);
-      border-color: var(--border);
+      background: #282a2c;
+      color: #ffffff;
+      border-color: #5f6368;
     }
 
     .view {
@@ -168,18 +146,17 @@
       flex-wrap: wrap;
       align-items: center;
       gap: 8px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
     .toolbar label {
       font-size: 12px;
-      color: var(--muted);
+      color: #9aa0a6;
     }
 
     .toolbar select {
       padding: 6px 10px;
       font-size: 13px;
-      border-radius: 8px;
     }
 
     .check-pill {
@@ -187,26 +164,29 @@
       align-items: center;
       gap: 6px;
       font-size: 12px;
-      color: var(--muted);
-      background: var(--surface);
-      border: 1px solid var(--border);
+      color: #c4c7c5;
+      background: #1e1f20;
+      border: 1px solid #3c4043;
       padding: 6px 10px;
       border-radius: 8px;
-      cursor: pointer;
     }
 
     .stream {
       display: flex;
       flex-direction: column;
-      gap: 18px;
-      margin-bottom: 20px;
-      min-height: 240px;
+      gap: 14px;
+      margin-bottom: 16px;
+      min-height: 220px;
+      background: #17181a;
+      border: 1px solid #2b2d30;
+      border-radius: 14px;
+      padding: 14px;
     }
 
     .turn {
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 4px;
     }
 
     .turn.user {
@@ -215,43 +195,40 @@
 
     .turn-label {
       font-size: 11px;
-      color: var(--muted);
-      padding: 0 4px;
+      color: #9aa0a6;
     }
 
     .bubble {
       max-width: 88%;
-      padding: 12px 15px;
-      border-radius: 16px;
-      font-size: 14.5px;
-      word-wrap: break-word;
+      padding: 10px 14px;
+      border-radius: 14px;
+      font-size: 14px;
+      word-break: break-word;
     }
 
     .turn.user .bubble {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-bottom-right-radius: 4px;
+      background: #2b3a55;
+      border: 1px solid #44608f;
+      color: #ffffff;
     }
 
     .turn.assistant .bubble {
-      background: transparent;
-      padding-left: 4px;
-      padding-right: 4px;
-      max-width: 100%;
+      background: #222427;
+      border: 1px solid #34373b;
+      color: #e3e3e3;
     }
 
     .turn-footer {
       display: flex;
       align-items: center;
       gap: 8px;
-      padding-left: 4px;
       margin-top: 2px;
     }
 
     .speak-btn {
-      background: transparent;
-      border: 1px solid var(--border);
-      color: var(--muted);
+      background: #1e1f20;
+      border: 1px solid #3c4043;
+      color: #e3e3e3;
       font-size: 12px;
       padding: 4px 10px;
       border-radius: 999px;
@@ -259,77 +236,72 @@
 
     .status-note {
       font-size: 12px;
-      color: var(--muted);
+      color: #9aa0a6;
     }
 
     .composer {
       display: flex;
       gap: 8px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 8px 10px;
+      background: #1e1f20;
+      border: 1px solid #3c4043;
+      border-radius: 14px;
+      padding: 8px;
       align-items: center;
     }
 
     .composer input {
       flex: 1;
-      background: transparent;
-      border: none;
-      padding: 6px 8px;
-      font-size: 14.5px;
+      background: #131314;
+      border: 1px solid #2f3134;
+      padding: 9px 12px;
+      font-size: 14px;
       min-width: 0;
     }
 
     .studio-head h2 {
       font-size: 18px;
-      font-weight: 600;
       margin-bottom: 4px;
     }
 
     .studio-head p {
-      font-size: 13.5px;
-      color: var(--muted);
-      margin-bottom: 14px;
+      font-size: 13px;
+      color: #9aa0a6;
+      margin-bottom: 12px;
     }
 
     .result-box {
-      margin-top: 16px;
-      background: var(--surface);
-      border: 1px solid var(--border);
+      margin-top: 14px;
+      background: #1e1f20;
+      border: 1px solid #3c4043;
       border-radius: 14px;
       padding: 14px;
       font-size: 14px;
     }
 
     .ok {
-      color: var(--ok);
+      color: #81c995;
       font-weight: 600;
     }
 
     .warn {
-      color: var(--warn);
-      font-weight: 500;
+      color: #f28b82;
+      font-weight: 600;
     }
 
     .shot-list {
-      margin-top: 10px;
+      margin-top: 8px;
       padding-left: 18px;
-      color: var(--muted);
-      font-size: 13.5px;
-    }
-
-    .shot-list li {
-      margin-bottom: 5px;
+      color: #c4c7c5;
+      font-size: 13px;
     }
 
     .gen-img {
       margin-top: 12px;
       width: 100%;
-      max-height: 420px;
+      max-height: 400px;
       object-fit: cover;
-      border-radius: 12px;
-      border: 1px solid var(--border);
+      border-radius: 10px;
+      border: 1px solid #3c4043;
       display: block;
     }
   </style>
@@ -349,17 +321,17 @@
       <div class="header-meta">
         <span class="tag" id="creditsTag">Credits: 50</span>
         <span class="tag" id="planTag">Free</span>
-        <button class="btn-pro" id="proBtn" onclick="activatePro()">Upgrade Pro</button>
-        <button onclick="resetAll()">Reset</button>
+        <button type="button" class="btn-pro" id="proBtn" onclick="activatePro()">Upgrade Pro</button>
+        <button type="button" onclick="resetAll()">Reset</button>
       </div>
     </div>
   </header>
 
   <main>
     <nav class="mode-bar">
-      <button class="mode-btn active" data-view="chatView" onclick="switchView('chatView', this)">Chat</button>
-      <button class="mode-btn" data-view="imageView" onclick="switchView('imageView', this)">Image (10 Cr)</button>
-      <button class="mode-btn" data-view="videoView" onclick="switchView('videoView', this)">Video (25 Cr)</button>
+      <button type="button" class="mode-btn active" id="tabChat" onclick="switchView('chatView', this)">Chat</button>
+      <button type="button" class="mode-btn" id="tabImage" onclick="switchView('imageView', this)">Image (10 Cr)</button>
+      <button type="button" class="mode-btn" id="tabVideo" onclick="switchView('videoView', this)">Video (25 Cr)</button>
     </nav>
 
     <section class="view active" id="chatView">
@@ -370,21 +342,19 @@
           <option value="en-US">English (US)</option>
           <option value="hi-IN">Hindi</option>
           <option value="hinglish">Hinglish</option>
-          <option value="es-ES">Spanish</option>
-          <option value="fr-FR">French</option>
-          <option value="de-DE">German</option>
-          <option value="ja-JP">Japanese</option>
         </select>
 
         <label for="voiceSelect">Voice</label>
-        <select id="voiceSelect" onchange="savePrefs()"></select>
+        <select id="voiceSelect" onchange="savePrefs()">
+          <option value="">Default natural</option>
+        </select>
 
         <label class="check-pill">
           <input type="checkbox" id="autoSpeak" onchange="savePrefs()" />
           Auto-speak
         </label>
 
-        <button class="speak-btn" onclick="testVoice()">Test voice</button>
+        <button type="button" class="speak-btn" onclick="testVoice()">Test voice</button>
       </div>
 
       <div class="stream" id="chatStream"></div>
@@ -393,17 +363,17 @@
         <input
           type="text"
           id="chatInput"
-          placeholder="Message CUC AI (English or Hinglish)..."
-          onkeydown="if(event.key==='Enter') sendMessage()"
+          placeholder="Message CUC AI..."
+          onkeydown="if(event.key==='Enter'){sendMessage();}"
         />
-        <button type="button" class="btn-accent" id="sendBtn" onclick="sendMessage()">Send</button>
+        <button type="button" class="btn-send" id="sendBtn" onclick="sendMessage()">Send</button>
       </div>
     </section>
 
     <section class="view" id="imageView">
       <div class="studio-head">
         <h2>Image Generation</h2>
-        <p>Describe what you want to see. Uses a free public image endpoint with a clean fallback card.</p>
+        <p>Describe what you want to see.</p>
       </div>
 
       <div class="composer">
@@ -411,9 +381,9 @@
           type="text"
           id="imgPrompt"
           placeholder="Describe an image..."
-          onkeydown="if(event.key==='Enter') generateImage()"
+          onkeydown="if(event.key==='Enter'){generateImage();}"
         />
-        <button type="button" class="btn-accent" onclick="generateImage()">Generate</button>
+        <button type="button" class="btn-send" onclick="generateImage()">Generate</button>
       </div>
 
       <div class="result-box" id="imgResult">Enter a prompt above to generate an image.</div>
@@ -422,7 +392,7 @@
     <section class="view" id="videoView">
       <div class="studio-head">
         <h2>Text to Video</h2>
-        <p>Turn a short idea into a structured scene breakdown and director prompt.</p>
+        <p>Turn an idea into a shot plan.</p>
       </div>
 
       <div class="toolbar">
@@ -430,7 +400,6 @@
           <option value="Cinematic">Cinematic</option>
           <option value="Action Cutscene">Action Cutscene</option>
           <option value="Anime">Anime</option>
-          <option value="Documentary">Documentary</option>
         </select>
 
         <select id="vidDuration" onchange="savePrefs()">
@@ -445,66 +414,80 @@
           type="text"
           id="vidPrompt"
           placeholder="Describe a video scene..."
-          onkeydown="if(event.key==='Enter') generateVideo()"
+          onkeydown="if(event.key==='Enter'){generateVideo();}"
         />
-        <button type="button" class="btn-accent" onclick="generateVideo()">Create</button>
+        <button type="button" class="btn-send" onclick="generateVideo()">Create</button>
       </div>
 
-      <div class="result-box" id="vidResult">Enter a scene idea above to build a video sequence.</div>
+      <div class="result-box" id="vidResult">Enter a scene idea above to build a video plan.</div>
     </section>
   </main>
 
   <script>
-    const STORAGE_KEY = "cuc_ai_classic_v2";
-    const defaultState = {
+    var STORAGE_KEY = "cuc_ai_simple_v1";
+    var state = {
       credits: 50,
       isPro: false,
-      proUntil: null,
+      proUntil: 0,
       lang: "en-IN",
       voiceName: "",
       autoSpeak: false,
       vidStyle: "Cinematic",
       vidDuration: "10s"
     };
+    var voices = [];
 
-    let state = loadState();
-    let voices = [];
+    function escText(str) {
+      return String(str || "")
+        .split("&").join("&amp;")
+        .split("<").join("&lt;")
+        .split(">").join("&gt;")
+        .split('"').join("&quot;");
+    }
 
     function loadState() {
       try {
-        const parsed = JSON.parse(localStorage.getItem(STORAGE_KEY));
-        const merged = { ...defaultState, ...(parsed || {}) };
-        if (merged.isPro && merged.proUntil && Date.now() > merged.proUntil) {
-          merged.isPro = false;
-          merged.proUntil = null;
+        var raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          for (var k in parsed) {
+            if (parsed.hasOwnProperty(k)) {
+              state[k] = parsed[k];
+            }
+          }
         }
-        return merged;
-      } catch {
-        return { ...defaultState };
-      }
+        if (state.isPro && state.proUntil && Date.now() > state.proUntil) {
+          state.isPro = false;
+          state.proUntil = 0;
+        }
+      } catch (e) {}
     }
 
     function saveState() {
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      } catch {}
+      } catch (e) {}
       renderHeader();
     }
 
     function renderHeader() {
-      document.getElementById("creditsTag").textContent = `Credits: ${state.credits}`;
-      const planTag = document.getElementById("planTag");
-      const proBtn = document.getElementById("proBtn");
-
+      var cEl = document.getElementById("creditsTag");
+      var pEl = document.getElementById("planTag");
+      var bEl = document.getElementById("proBtn");
+      if (cEl) cEl.textContent = "Credits: " + state.credits;
       if (state.isPro) {
-        const daysLeft = Math.max(1, Math.ceil((state.proUntil - Date.now()) / (1000 * 60 * 60 * 24)));
-        planTag.textContent = `Pro (${daysLeft}d)`;
-        planTag.className = "tag pro";
-        proBtn.textContent = "Pro Active";
+        var daysLeft = Math.max(1, Math.ceil((state.proUntil - Date.now()) / (1000 * 60 * 60 * 24)));
+        if (pEl) {
+          pEl.textContent = "Pro (" + daysLeft + "d)";
+          pEl.className = "tag pro";
+        }
+        if (bEl) bEl.textContent = "Pro Active";
       } else {
-        planTag.textContent = "Free";
-        planTag.className = "tag";
-        proBtn.textContent = "Upgrade Pro";
+        if (pEl) {
+          pEl.textContent = "Free";
+          pEl.className = "tag";
+        }
+        if (bEl) bEl.textContent = "Upgrade Pro";
       }
     }
 
@@ -513,65 +496,76 @@
       state.proUntil = Date.now() + 30 * 24 * 60 * 60 * 1000;
       state.credits += 200;
       saveState();
-      addMessage("CUC Pro is active for 30 days and 200 credits have been added.", "en-IN");
+      addMessage("CUC Pro activated for 30 days (+200 credits).", "en-IN", false);
     }
 
     function resetAll() {
-      state = { ...defaultState };
+      state = {
+        credits: 50,
+        isPro: false,
+        proUntil: 0,
+        lang: "en-IN",
+        voiceName: "",
+        autoSpeak: false,
+        vidStyle: "Cinematic",
+        vidDuration: "10s"
+      };
       saveState();
       syncControls();
-      document.getElementById("chatStream").innerHTML = "";
+      var stream = document.getElementById("chatStream");
+      if (stream) stream.innerHTML = "";
       addGreeting();
     }
 
     function savePrefs() {
-      state.lang = document.getElementById("langSelect").value;
-      state.voiceName = document.getElementById("voiceSelect").value;
-      state.autoSpeak = document.getElementById("autoSpeak").checked;
-      state.vidStyle = document.getElementById("vidStyle").value;
-      state.vidDuration = document.getElementById("vidDuration").value;
+      var l = document.getElementById("langSelect");
+      var v = document.getElementById("voiceSelect");
+      var a = document.getElementById("autoSpeak");
+      var s = document.getElementById("vidStyle");
+      var d = document.getElementById("vidDuration");
+      if (l) state.lang = l.value;
+      if (v) state.voiceName = v.value;
+      if (a) state.autoSpeak = !!a.checked;
+      if (s) state.vidStyle = s.value;
+      if (d) state.vidDuration = d.value;
       saveState();
     }
 
     function syncControls() {
-      document.getElementById("langSelect").value = state.lang;
-      document.getElementById("autoSpeak").checked = state.autoSpeak;
-      document.getElementById("vidStyle").value = state.vidStyle;
-      document.getElementById("vidDuration").value = state.vidDuration;
+      var l = document.getElementById("langSelect");
+      var a = document.getElementById("autoSpeak");
+      var s = document.getElementById("vidStyle");
+      var d = document.getElementById("vidDuration");
+      if (l) l.value = state.lang;
+      if (a) a.checked = !!state.autoSpeak;
+      if (s) s.value = state.vidStyle;
+      if (d) d.value = state.vidDuration;
       populateVoices();
     }
 
     function switchView(viewId, btn) {
-      document.querySelectorAll(".mode-btn").forEach(b => b.classList.remove("active"));
-      document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
-      btn.classList.add("active");
-      document.getElementById(viewId).classList.add("active");
+      var btns = document.querySelectorAll(".mode-btn");
+      var views = document.querySelectorAll(".view");
+      for (var i = 0; i < btns.length; i++) btns[i].classList.remove("active");
+      for (var j = 0; j < views.length; j++) views[j].classList.remove("active");
+      if (btn) btn.classList.add("active");
+      var target = document.getElementById(viewId);
+      if (target) target.classList.add("active");
     }
 
     function populateVoices() {
       if (!("speechSynthesis" in window)) return;
       voices = window.speechSynthesis.getVoices() || [];
-      const select = document.getElementById("voiceSelect");
+      var select = document.getElementById("voiceSelect");
       if (!select) return;
-
-      select.innerHTML = "";
-      const autoOption = document.createElement("option");
-      autoOption.value = "";
-      autoOption.textContent = "Default natural";
-      select.appendChild(autoOption);
-
-      voices.forEach(v => {
-        const opt = document.createElement("option");
-        opt.value = v.name;
-        opt.textContent = `${v.name} (${v.lang})`;
+      select.innerHTML = '<option value="">Default natural</option>';
+      for (var i = 0; i < voices.length; i++) {
+        var opt = document.createElement("option");
+        opt.value = voices[i].name;
+        opt.textContent = voices[i].name + " (" + voices[i].lang + ")";
         select.appendChild(opt);
-      });
-
-      if (state.voiceName && voices.some(v => v.name === state.voiceName)) {
-        select.value = state.voiceName;
-      } else {
-        select.value = "";
       }
+      select.value = state.voiceName || "";
     }
 
     function pickVoice(targetLang) {
@@ -579,71 +573,67 @@
         voices = window.speechSynthesis.getVoices() || [];
       }
       if (state.voiceName) {
-        const found = voices.find(v => v.name === state.voiceName);
-        if (found) return found;
+        for (var i = 0; i < voices.length; i++) {
+          if (voices[i].name === state.voiceName) return voices[i];
+        }
       }
-      const prefix = (targetLang || "en-IN").split("-")[0].toLowerCase();
-      return (
-        voices.find(v => v.lang.toLowerCase().startsWith(prefix) && /natural|neural|google|india|hindi/i.test(v.name)) ||
-        voices.find(v => v.lang.toLowerCase().startsWith(prefix)) ||
-        voices[0] ||
-        null
-      );
+      var prefix = (targetLang || "en-IN").split("-")[0].toLowerCase();
+      for (var j = 0; j < voices.length; j++) {
+        if (voices[j].lang.toLowerCase().indexOf(prefix) === 0) return voices[j];
+      }
+      return voices.length ? voices[0] : null;
     }
 
-    function speak(text, langMode = null, noteEl = null) {
+    function speak(text, langMode, noteEl) {
       if (!("speechSynthesis" in window)) {
-        if (noteEl) noteEl.textContent = "Speech synthesis not supported here.";
+        if (noteEl) noteEl.textContent = "Voice not supported on this browser.";
         return;
       }
-      const mode = langMode || state.lang;
-      const targetLang = mode === "hinglish" ? "en-IN" : mode;
-      const chosenVoice = pickVoice(targetLang);
-
-      window.speechSynthesis.cancel();
-      const utterance = new SpeechSynthesisUtterance(text);
-      utterance.lang = chosenVoice ? chosenVoice.lang : targetLang;
-      if (chosenVoice) utterance.voice = chosenVoice;
-      utterance.rate = 0.96;
-      utterance.pitch = 1.0;
-
-      utterance.onstart = () => {
-        if (noteEl) noteEl.textContent = `Speaking (${utterance.lang})`;
-      };
-      utterance.onend = () => {
-        if (noteEl) noteEl.textContent = "";
-      };
-      utterance.onerror = (e) => {
-        if (noteEl) noteEl.textContent = `Voice unavailable (${e.error || "check device TTS"})`;
-      };
-
-      setTimeout(() => {
-        try {
-          window.speechSynthesis.speak(utterance);
-        } catch {
-          if (noteEl) noteEl.textContent = "Unable to play voice.";
-        }
-      }, 30);
+      var mode = langMode || state.lang;
+      var targetLang = mode === "hinglish" ? "en-IN" : mode;
+      var chosen = pickVoice(targetLang);
+      try {
+        window.speechSynthesis.cancel();
+        var u = new SpeechSynthesisUtterance(text);
+        u.lang = chosen ? chosen.lang : targetLang;
+        if (chosen) u.voice = chosen;
+        u.rate = 0.96;
+        u.pitch = 1.0;
+        u.onstart = function () {
+          if (noteEl) noteEl.textContent = "Speaking...";
+        };
+        u.onend = function () {
+          if (noteEl) noteEl.textContent = "";
+        };
+        u.onerror = function () {
+          if (noteEl) noteEl.textContent = "Voice unavailable on this device.";
+        };
+        window.speechSynthesis.speak(u);
+      } catch (e) {
+        if (noteEl) noteEl.textContent = "Could not speak.";
+      }
     }
 
     function testVoice() {
-      const stream = document.getElementById("chatStream");
-      const note = document.createElement("div");
+      var stream = document.getElementById("chatStream");
+      var note = document.createElement("div");
       note.className = "status-note";
-      stream.appendChild(note);
+      if (stream) stream.appendChild(note);
       speak("CUC AI voice test.", state.lang, note);
     }
 
-    function addMessage(text, voiceLang = null, isUser = false) {
-      const stream = document.getElementById("chatStream");
-      const turn = document.createElement("div");
+    function addMessage(text, voiceLang, isUser) {
+      var stream = document.getElementById("chatStream");
+      if (!stream) return;
+
+      var turn = document.createElement("div");
       turn.className = "turn " + (isUser ? "user" : "assistant");
 
-      const label = document.createElement("div");
+      var label = document.createElement("div");
       label.className = "turn-label";
       label.textContent = isUser ? "You" : "CUC AI";
 
-      const bubble = document.createElement("div");
+      var bubble = document.createElement("div");
       bubble.className = "bubble";
       bubble.textContent = text;
 
@@ -651,18 +641,22 @@
       turn.appendChild(bubble);
 
       if (!isUser) {
-        const footer = document.createElement("div");
+        var footer = document.createElement("div");
         footer.className = "turn-footer";
 
-        const speakBtn = document.createElement("button");
+        var speakBtn = document.createElement("button");
         speakBtn.type = "button";
         speakBtn.className = "speak-btn";
         speakBtn.textContent = "🔊 Speak";
 
-        const note = document.createElement("span");
+        var note = document.createElement("span");
         note.className = "status-note";
 
-        speakBtn.onclick = () => speak(text, voiceLang || state.lang, note);
+        (function (msgText, msgLang, noteNode) {
+          speakBtn.onclick = function () {
+            speak(msgText, msgLang, noteNode);
+          };
+        })(text, voiceLang || state.lang, note);
 
         footer.appendChild(speakBtn);
         footer.appendChild(note);
@@ -677,58 +671,68 @@
       stream.scrollTop = stream.scrollHeight;
     }
 
-    function isHinglish(str) {
-      const words = str.toLowerCase().split(/\W+/);
-      const markers = [
-        "kya", "hai", "hain", "kaise", "kaun", "kahan", "kyun", "mera", "meri", "tum",
-        "aap", "main", "hum", "aur", "nhi", "nahi", "haan", "btao", "batao", "karo",
-        "karna", "tha", "thi", "the", "liye", "se", "ko", "mein", "pe", "bhai", "yaar", "banao"
-      ];
-      return words.some(w => markers.includes(w));
-    }
-
     function replyFor(raw) {
-      const text = raw.trim();
-      const lower = text.toLowerCase();
-
-      if (lower.startsWith("fix:")) {
-        const map = {
-          "teh": "the", "quik": "quick", "brwn": "brown", "recieve": "receive",
-          "definately": "definitely", "seperate": "separate", "thier": "their"
-        };
-        let cleaned = text.slice(4).trim();
-        Object.entries(map).forEach(([wrong, right]) => {
-          cleaned = cleaned.replace(new RegExp(`\\b${wrong}\\b`, "gi"), right);
-        });
-        return { text: cleaned, voiceLang: "en-IN" };
-      }
+      var text = String(raw || "").replace(/^\s+|\s+$/g, "");
+      var lower = text.toLowerCase();
 
       if (/^[0-9+\-*/().\s]+$/.test(text) && /[+\-*/]/.test(text)) {
         try {
-          const val = Function(`"use strict"; return (${text})`)();
-          if (typeof val === "number" && Number.isFinite(val)) {
-            return { text: `${text} = ${val}`, voiceLang: state.lang };
+          var ans = Function('"use strict"; return (' + text + ')')();
+          if (typeof ans === "number" && isFinite(ans)) {
+            return { text: text + " = " + ans, lang: state.lang };
           }
-        } catch {}
+        } catch (e) {}
       }
 
-      const hinglish = state.lang === "hinglish" || isHinglish(lower);
-      if (hinglish) {
-        if (lower.includes("haal") || lower.includes("kaise")) {
-          return { text: "Main bilkul theek hoon. Batao aaj kis par kaam karna hai?", voiceLang: "hinglish" };
-        }
+      if (state.lang === "hinglish" || lower.indexOf("kya") > -1 || lower.indexOf("kaise") > -1 || lower.indexOf("bhai") > -1) {
         return {
-          text: `Tumne likha: "${text}". Upar Image ya Video tab se scene try kar sakte ho.`,
-          voiceLang: "hinglish"
+          text: 'Tumne likha: "' + text + '". Upar Image ya Video tab se bhi try kar sakte ho.',
+          lang: "hinglish"
         };
       }
 
       return {
-        text: `You asked: "${text}". Switch to Image or Video above to generate visuals or scene plans.`,
-        voiceLang: state.lang
+        text: 'You said: "' + text + '". Try Image or Video tabs above as well.',
+        lang: state.lang
       };
     }
 
     function sendMessage() {
-      const input = document.getElementById("chatInput");
-      if (!input) re
+      var input = document.getElementById("chatInput");
+      if (!input) return;
+      var val = String(input.value || "").replace(/^\s+|\s+$/g, "");
+      if (!val) return;
+      addMessage(val, null, true);
+      input.value = "";
+      var res = replyFor(val);
+      addMessage(res.text, res.lang, false);
+    }
+
+    function makeFallbackSvg(prompt) {
+      var safe = escText(prompt).split("'").join("");
+      var svg = '<svg xmlns="http://www.w3.org/2000/svg" width="800" height="420">' +
+        '<rect width="800" height="420" fill="#1e1f20"/>' +
+        '<text x="36" y="68" fill="#8ab4f8" font-size="20" font-family="sans-serif">CUC AI IMAGE</text>' +
+        '<text x="36" y="135" fill="#e3e3e3" font-size="24" font-family="sans-serif">' + safe.slice(0, 50) + '</text>' +
+        '<text x="36" y="380" fill="#9aa0a6" font-size="14" font-family="sans-serif">Fallback preview</text>' +
+        '</svg>';
+      return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+    }
+
+    function generateImage() {
+      var cost = 10;
+      var input = document.getElementById("imgPrompt");
+      var out = document.getElementById("imgResult");
+      if (!input || !out) return;
+      var prompt = String(input.value || "").replace(/^\s+|\s+$/g, "");
+      if (!prompt) {
+        out.innerHTML = '<span class="warn">Please enter a prompt first.</span>';
+        return;
+      }
+      if (state.credits < cost) {
+        out.innerHTML = '<span class="warn">Not enough credits (' + cost + ' required).</span>';
+        return;
+      }
+      state.credits -= cost;
+      saveState();
+      var url = "https://image.pollinations.ai/prompt/" + encodeURICompone
