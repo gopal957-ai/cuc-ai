@@ -25,8 +25,13 @@
       padding: 12px 14px; border-radius: 14px; margin-bottom: 14px;
     }
     .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 18px; }
-    .badge-logo {
-      background: #1d4ed8; color: #fff; padding: 6px 9px; border-radius: 9px; font-size: 13px;
+    .logo-img {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      object-fit: cover;
+      border: 1px solid var(--border);
+      background: #000;
     }
     .stats { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
     .pill {
@@ -78,7 +83,11 @@
   <div class="container">
     <div class="topbar">
       <div class="brand">
-        <span class="badge-logo">CUC</span>
+        <img
+          src="Screenshot_2026-11-10-20-44-12-81_e5d3893ac03954c6bb675ef2555b879b.jpg"
+          alt="CUC Logo"
+          class="logo-img"
+        />
         <span>CUC AI</span>
       </div>
       <div class="stats">
@@ -275,10 +284,9 @@
       const trimmed = rawInput.trim();
       const lower = trimmed.toLowerCase();
 
-      // Spell fix helper
       if (lower.startsWith("fix:")) {
         const sampleFixes = {
-          "teh": "the", "quik": "quick", "brwn": "brown", " recieve": " receive",
+          "teh": "the", "quik": "quick", "brwn": "brown", "recieve": "receive",
           "definately": "definitely", "seperate": "separate", "thier": "their"
         };
         let fixed = trimmed.slice(4).trim();
@@ -288,7 +296,6 @@
         return { text: `Fixed text: ${fixed}`, voiceLang: "en-US" };
       }
 
-      // Safe basic math evaluator
       if (/^[0-9+\-*/().\s]+$/.test(trimmed) && /[+\-*/]/.test(trimmed)) {
         try {
           const result = Function(`"use strict"; return (${trimmed})`)();
@@ -387,5 +394,4 @@
     initGreeting();
   </script>
 </body>
-          </html>
-          
+</html>
