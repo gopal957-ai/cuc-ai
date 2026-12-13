@@ -33,12 +33,11 @@
       line-height: 1.55;
     }
 
-    /* Classic Top Header */
     header {
       position: sticky;
       top: 0;
       z-index: 20;
-      background: rgba(19, 19, 20, 0.92);
+      background: rgba(19, 19, 20, 0.94);
       backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
       padding: 10px 16px;
@@ -60,7 +59,6 @@
       gap: 10px;
       font-size: 17px;
       font-weight: 600;
-      letter-spacing: 0.2px;
     }
 
     .logo-img {
@@ -106,7 +104,6 @@
     button {
       cursor: pointer;
       font-weight: 500;
-      transition: background 0.15s ease, border-color 0.15s ease;
     }
 
     button:hover {
@@ -121,22 +118,12 @@
       font-weight: 600;
     }
 
-    .btn-accent:hover {
-      background: #bfd7fc;
-      border-color: #bfd7fc;
-    }
-
     .btn-pro {
       background: transparent;
       color: #fdd663;
       border-color: rgba(249, 171, 0, 0.5);
     }
 
-    .btn-pro:hover {
-      background: rgba(249, 171, 0, 0.12);
-    }
-
-    /* Main Classic Column */
     main {
       max-width: 780px;
       margin: 0 auto;
@@ -208,13 +195,12 @@
       cursor: pointer;
     }
 
-    /* Chat Stream (Claude/ChatGPT style) */
     .stream {
       display: flex;
       flex-direction: column;
       gap: 18px;
       margin-bottom: 20px;
-      min-height: 260px;
+      min-height: 240px;
     }
 
     .turn {
@@ -271,17 +257,11 @@
       border-radius: 999px;
     }
 
-    .speak-btn:hover {
-      color: var(--text);
-      background: var(--surface);
-    }
-
     .status-note {
       font-size: 12px;
       color: var(--muted);
     }
 
-    /* Classic Composer Box */
     .composer {
       display: flex;
       gap: 8px;
@@ -298,13 +278,9 @@
       border: none;
       padding: 6px 8px;
       font-size: 14.5px;
+      min-width: 0;
     }
 
-    .composer input:focus {
-      outline: none;
-    }
-
-    /* Studio Sections */
     .studio-head h2 {
       font-size: 18px;
       font-weight: 600;
@@ -356,13 +332,6 @@
       border: 1px solid var(--border);
       display: block;
     }
-
-    code {
-      background: var(--surface);
-      padding: 2px 6px;
-      border-radius: 6px;
-      font-size: 12.5px;
-    }
   </style>
 </head>
 <body>
@@ -393,7 +362,6 @@
       <button class="mode-btn" data-view="videoView" onclick="switchView('videoView', this)">Video (25 Cr)</button>
     </nav>
 
-    <!-- CHAT VIEW -->
     <section class="view active" id="chatView">
       <div class="toolbar">
         <label for="langSelect">Language</label>
@@ -428,11 +396,10 @@
           placeholder="Message CUC AI (English or Hinglish)..."
           onkeydown="if(event.key==='Enter') sendMessage()"
         />
-        <button class="btn-accent" onclick="sendMessage()">Send</button>
+        <button type="button" class="btn-accent" id="sendBtn" onclick="sendMessage()">Send</button>
       </div>
     </section>
 
-    <!-- IMAGE VIEW -->
     <section class="view" id="imageView">
       <div class="studio-head">
         <h2>Image Generation</h2>
@@ -446,13 +413,12 @@
           placeholder="Describe an image..."
           onkeydown="if(event.key==='Enter') generateImage()"
         />
-        <button class="btn-accent" onclick="generateImage()">Generate</button>
+        <button type="button" class="btn-accent" onclick="generateImage()">Generate</button>
       </div>
 
       <div class="result-box" id="imgResult">Enter a prompt above to generate an image.</div>
     </section>
 
-    <!-- VIDEO VIEW -->
     <section class="view" id="videoView">
       <div class="studio-head">
         <h2>Text to Video</h2>
@@ -481,7 +447,7 @@
           placeholder="Describe a video scene..."
           onkeydown="if(event.key==='Enter') generateVideo()"
         />
-        <button class="btn-accent" onclick="generateVideo()">Create</button>
+        <button type="button" class="btn-accent" onclick="generateVideo()">Create</button>
       </div>
 
       <div class="result-box" id="vidResult">Enter a scene idea above to build a video sequence.</div>
@@ -489,7 +455,7 @@
   </main>
 
   <script>
-    const STORAGE_KEY = "cuc_ai_classic_v1";
+    const STORAGE_KEY = "cuc_ai_classic_v2";
     const defaultState = {
       credits: 50,
       isPro: false,
@@ -519,7 +485,9 @@
     }
 
     function saveState() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch {}
       renderHeader();
     }
 
@@ -687,6 +655,7 @@
         footer.className = "turn-footer";
 
         const speakBtn = document.createElement("button");
+        speakBtn.type = "button";
         speakBtn.className = "speak-btn";
         speakBtn.textContent = "🔊 Speak";
 
@@ -705,7 +674,7 @@
       }
 
       stream.appendChild(turn);
-      turn.scrollIntoView({ behavior: "smooth", block: "end" });
+      stream.scrollTop = stream.scrollHeight;
     }
 
     function isHinglish(str) {
@@ -744,4 +713,22 @@
       }
 
       const hinglish = state.lang === "hinglish" || isHinglish(lower);
-      if
+      if (hinglish) {
+        if (lower.includes("haal") || lower.includes("kaise")) {
+          return { text: "Main bilkul theek hoon. Batao aaj kis par kaam karna hai?", voiceLang: "hinglish" };
+        }
+        return {
+          text: `Tumne likha: "${text}". Upar Image ya Video tab se scene try kar sakte ho.`,
+          voiceLang: "hinglish"
+        };
+      }
+
+      return {
+        text: `You asked: "${text}". Switch to Image or Video above to generate visuals or scene plans.`,
+        voiceLang: state.lang
+      };
+    }
+
+    function sendMessage() {
+      const input = document.getElementById("chatInput");
+      if (!input) re
