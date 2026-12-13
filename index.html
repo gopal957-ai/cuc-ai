@@ -16,7 +16,7 @@
       background: #131314;
       color: #e3e3e3;
       min-height: 100vh;
-      line-height: 1.5;
+      line-height: 1.55;
       padding-bottom: 92px;
     }
 
@@ -382,9 +382,9 @@
             type="text"
             id="chatInput"
             placeholder="Message CUC AI..."
-            onkeydown="if(event.key==='Enter'){sendMessage();}"
+            onkeydown="if(event.key==='Enter'){triggerSend();}"
           />
-          <button type="button" class="btn-send" id="sendBtn">Send</button>
+          <button type="button" class="btn-send" id="sendBtn" onclick="triggerSend()">Send</button>
         </div>
       </div>
     </section>
@@ -395,7 +395,7 @@
         <p>Describe what you want to see.</p>
       </div>
 
-      <div class="result-box" id="imgResult">Enter a prompt below to generate an image.</div>
+      <div class="result-box" id="imgResult">Enter a prompt above to generate an image.</div>
 
       <div class="bottom-dock">
         <div class="composer">
@@ -430,7 +430,7 @@
         </select>
       </div>
 
-      <div class="result-box" id="vidResult">Enter a scene idea below to build a video plan.</div>
+      <div class="result-box" id="vidResult">Enter a scene idea above to build a video plan.</div>
 
       <div class="bottom-dock">
         <div class="composer">
@@ -447,7 +447,7 @@
   </main>
 
   <script>
-    var STORAGE_KEY = "cuc_ai_simple_v3";
+    var STORAGE_KEY = "cuc_ai_final_v1";
     var state = {
       credits: 50,
       isPro: false,
@@ -459,6 +459,7 @@
       vidDuration: "10s"
     };
     var voices = [];
+    var lastSendAt = 0;
 
     function escText(str) {
       return String(str || "")
@@ -737,15 +738,17 @@
       }
     }
 
+    function triggerSend() {
+      var now = Date.now();
+      if (now - lastSendAt < 250) return;
+      lastSendAt = now;
+      sendMessage();
+    }
+
     function makeFallbackSvg(prompt) {
       var safe = escText(prompt).split("'").join("");
       var svg = '<svg xmlns="http://www.w3.org/2000/svg" width="800" height="420">' +
         '<rect width="800" height="420" fill="#1e1f20"/>' +
         '<text x="36" y="68" fill="#8ab4f8" font-size="20" font-family="sans-serif">CUC AI IMAGE</text>' +
         '<text x="36" y="135" fill="#e3e3e3" font-size="24" font-family="sans-serif">' + safe.slice(0, 50) + '</text>' +
-        '<text x="36" y="380" fill="#9aa0a6" font-size="14" font-family="sans-serif">Fallback preview</text>' +
-        '</svg>';
-      return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
-    }
-
-    function gen
+        '<text x="36" y="380" 
