@@ -17,9 +17,13 @@
       color: #e3e3e3;
       min-height: 100vh;
       line-height: 1.5;
+      padding-bottom: 92px;
     }
 
     header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
       background: #18191b;
       border-bottom: 1px solid #333537;
       padding: 10px 14px;
@@ -107,7 +111,7 @@
     main {
       max-width: 780px;
       margin: 0 auto;
-      padding: 16px 14px 36px;
+      padding: 16px 14px 20px;
     }
 
     .mode-bar {
@@ -175,8 +179,7 @@
       display: flex;
       flex-direction: column;
       gap: 14px;
-      margin-bottom: 16px;
-      min-height: 220px;
+      min-height: 320px;
       background: #17181a;
       border: 1px solid #2b2d30;
       border-radius: 14px;
@@ -239,13 +242,27 @@
       color: #9aa0a6;
     }
 
+    .bottom-dock {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 25;
+      background: rgba(19, 19, 20, 0.96);
+      backdrop-filter: blur(10px);
+      border-top: 1px solid #2b2d30;
+      padding: 10px 14px;
+    }
+
     .composer {
+      max-width: 780px;
+      margin: 0 auto;
       display: flex;
       gap: 8px;
       background: #1e1f20;
       border: 1px solid #3c4043;
       border-radius: 14px;
-      padding: 8px;
+      padding: 7px;
       align-items: center;
     }
 
@@ -359,14 +376,16 @@
 
       <div class="stream" id="chatStream"></div>
 
-      <div class="composer">
-        <input
-          type="text"
-          id="chatInput"
-          placeholder="Message CUC AI..."
-          onkeydown="if(event.key==='Enter'){sendMessage();}"
-        />
-        <button type="button" class="btn-send" id="sendBtn" onclick="sendMessage()">Send</button>
+      <div class="bottom-dock">
+        <div class="composer">
+          <input
+            type="text"
+            id="chatInput"
+            placeholder="Message CUC AI..."
+            onkeydown="if(event.key==='Enter'){sendMessage();}"
+          />
+          <button type="button" class="btn-send" id="sendBtn">Send</button>
+        </div>
       </div>
     </section>
 
@@ -376,17 +395,19 @@
         <p>Describe what you want to see.</p>
       </div>
 
-      <div class="composer">
-        <input
-          type="text"
-          id="imgPrompt"
-          placeholder="Describe an image..."
-          onkeydown="if(event.key==='Enter'){generateImage();}"
-        />
-        <button type="button" class="btn-send" onclick="generateImage()">Generate</button>
-      </div>
+      <div class="result-box" id="imgResult">Enter a prompt below to generate an image.</div>
 
-      <div class="result-box" id="imgResult">Enter a prompt above to generate an image.</div>
+      <div class="bottom-dock">
+        <div class="composer">
+          <input
+            type="text"
+            id="imgPrompt"
+            placeholder="Describe an image..."
+            onkeydown="if(event.key==='Enter'){generateImage();}"
+          />
+          <button type="button" class="btn-send" onclick="generateImage()">Generate</button>
+        </div>
+      </div>
     </section>
 
     <section class="view" id="videoView">
@@ -409,22 +430,24 @@
         </select>
       </div>
 
-      <div class="composer">
-        <input
-          type="text"
-          id="vidPrompt"
-          placeholder="Describe a video scene..."
-          onkeydown="if(event.key==='Enter'){generateVideo();}"
-        />
-        <button type="button" class="btn-send" onclick="generateVideo()">Create</button>
-      </div>
+      <div class="result-box" id="vidResult">Enter a scene idea below to build a video plan.</div>
 
-      <div class="result-box" id="vidResult">Enter a scene idea above to build a video plan.</div>
+      <div class="bottom-dock">
+        <div class="composer">
+          <input
+            type="text"
+            id="vidPrompt"
+            placeholder="Describe a video scene..."
+            onkeydown="if(event.key==='Enter'){generateVideo();}"
+          />
+          <button type="button" class="btn-send" onclick="generateVideo()">Create</button>
+        </div>
+      </div>
     </section>
   </main>
 
   <script>
-    var STORAGE_KEY = "cuc_ai_simple_v1";
+    var STORAGE_KEY = "cuc_ai_simple_v3";
     var state = {
       credits: 50,
       isPro: false,
@@ -668,7 +691,7 @@
       }
 
       stream.appendChild(turn);
-      stream.scrollTop = stream.scrollHeight;
+      window.scrollTo(0, document.body.scrollHeight);
     }
 
     function replyFor(raw) {
@@ -698,14 +721,20 @@
     }
 
     function sendMessage() {
-      var input = document.getElementById("chatInput");
-      if (!input) return;
-      var val = String(input.value || "").replace(/^\s+|\s+$/g, "");
-      if (!val) return;
-      addMessage(val, null, true);
-      input.value = "";
-      var res = replyFor(val);
-      addMessage(res.text, res.lang, false);
+      try {
+        var input = document.getElementById("chatInput");
+        if (!input) return;
+        var val = String(input.value || "").replace(/^\s+|\s+$/g, "");
+        if (!val) return;
+
+        addMessage(val, null, true);
+        input.value = "";
+
+        var res = replyFor(val);
+        addMessage(res.text, res.lang, false);
+      } catch (err) {
+        addMessage("Could not send message.", "en-IN", false);
+      }
     }
 
     function makeFallbackSvg(prompt) {
@@ -719,20 +748,4 @@
       return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
     }
 
-    function generateImage() {
-      var cost = 10;
-      var input = document.getElementById("imgPrompt");
-      var out = document.getElementById("imgResult");
-      if (!input || !out) return;
-      var prompt = String(input.value || "").replace(/^\s+|\s+$/g, "");
-      if (!prompt) {
-        out.innerHTML = '<span class="warn">Please enter a prompt first.</span>';
-        return;
-      }
-      if (state.credits < cost) {
-        out.innerHTML = '<span class="warn">Not enough credits (' + cost + ' required).</span>';
-        return;
-      }
-      state.credits -= cost;
-      saveState();
-      var url = "https://image.pollinations.ai/prompt/" + encodeURICompone
+    function gen
