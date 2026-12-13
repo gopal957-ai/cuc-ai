@@ -6,82 +6,368 @@
   <title>CUC AI</title>
   <style>
     :root {
-      --bg: #050505;
-      --card: #0e0e11;
-      --card-2: #15151a;
-      --border: #24242c;
-      --text: #f5f5f7;
-      --muted: #9ca3af;
-      --accent: #3b82f6;
-      --pro: #f59e0b;
-      --ok: #10b981;
+      --bg: #131314;
+      --surface: #1e1f20;
+      --surface-2: #282a2c;
+      --border: #333537;
+      --text: #e3e3e3;
+      --muted: #9aa0a6;
+      --accent: #a8c7fa;
+      --accent-ink: #062e6f;
+      --pro: #f9ab00;
+      --ok: #81c995;
+      --warn: #f28b82;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
-    body { background: var(--bg); color: var(--text); min-height: 100vh; padding: 16px; }
-    .container { max-width: 760px; margin: 0 auto; }
-    .topbar {
-      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
-      gap: 10px; background: var(--card); border: 1px solid var(--border);
-      padding: 12px 14px; border-radius: 14px; margin-bottom: 14px;
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     }
-    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 18px; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.55;
+    }
+
+    /* Classic Top Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(19, 19, 20, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 16px;
+    }
+
+    .header-inner {
+      max-width: 860px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 17px;
+      font-weight: 600;
+      letter-spacing: 0.2px;
+    }
+
     .logo-img {
-      width: 40px;
-      height: 40px;
-      border-radius: 10px;
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
       object-fit: cover;
       border: 1px solid var(--border);
-      background: #000;
     }
-    .stats { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-    .pill {
-      background: var(--card-2); border: 1px solid var(--border);
-      padding: 6px 10px; border-radius: 999px; font-size: 12px;
+
+    .header-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
     }
-    .pro-pill {
-      background: rgba(245, 158, 11, 0.15); border-color: var(--pro); color: #fcd34d; font-weight: 600;
+
+    .tag {
+      font-size: 12px;
+      color: var(--muted);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 5px 10px;
+      border-radius: 999px;
     }
+
+    .tag.pro {
+      color: #fdd663;
+      border-color: rgba(249, 171, 0, 0.45);
+      background: rgba(249, 171, 0, 0.08);
+    }
+
     button, select, input {
-      background: var(--card-2); color: var(--text); border: 1px solid var(--border);
-      border-radius: 10px; padding: 9px 12px; font-size: 14px; outline: none;
+      font-size: 14px;
+      color: var(--text);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 12px;
+      outline: none;
     }
-    button { cursor: pointer; font-weight: 600; }
-    button:hover { border-color: #3f3f4e; }
-    .btn-primary { background: var(--accent); border-color: var(--accent); color: #fff; }
-    .btn-pro { background: var(--pro); border-color: var(--pro); color: #111; }
-    .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
-    .tab.active { background: #1e293b; border-color: var(--accent); color: #93c5fd; }
-    .panel {
-      display: none; background: var(--card); border: 1px solid var(--border);
-      border-radius: 16px; padding: 16px;
+
+    button {
+      cursor: pointer;
+      font-weight: 500;
+      transition: background 0.15s ease, border-color 0.15s ease;
     }
-    .panel.active { display: block; }
-    .sub { color: var(--muted); font-size: 13px; margin: 6px 0 14px; line-height: 1.45; }
-    .controls-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; align-items: center; }
-    .chat-box {
-      background: #08080a; border: 1px solid var(--border); border-radius: 12px;
-      height: 300px; overflow-y: auto; padding: 12px; margin-bottom: 12px;
-      display: flex; flex-direction: column; gap: 10px;
+
+    button:hover {
+      background: var(--surface-2);
+      border-color: #4a4d51;
     }
-    .msg {
-      max-width: 85%; padding: 10px 12px; border-radius: 12px; font-size: 14px; line-height: 1.45;
-      background: var(--card-2); border: 1px solid var(--border);
+
+    .btn-accent {
+      background: var(--accent);
+      color: var(--accent-ink);
+      border-color: var(--accent);
+      font-weight: 600;
     }
-    .msg.user { align-self: flex-end; background: #172554; border-color: #1d4ed8; }
-    .msg-actions { margin-top: 6px; display: flex; gap: 6px; }
-    .mini-btn { padding: 4px 8px; font-size: 11px; border-radius: 7px; }
-    .input-row { display: flex; gap: 8px; }
-    .input-row input { flex: 1; }
-    .preview-card {
-      margin-top: 12px; background: #08080a; border: 1px dashed #334155;
-      border-radius: 12px; padding: 14px; font-size: 13px; color: var(--muted);
+
+    .btn-accent:hover {
+      background: #bfd7fc;
+      border-color: #bfd7fc;
     }
-    .ok-text { color: var(--ok); font-weight: 600; }
+
+    .btn-pro {
+      background: transparent;
+      color: #fdd663;
+      border-color: rgba(249, 171, 0, 0.5);
+    }
+
+    .btn-pro:hover {
+      background: rgba(249, 171, 0, 0.12);
+    }
+
+    /* Main Classic Column */
+    main {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 20px 16px 40px;
+    }
+
+    .mode-bar {
+      display: flex;
+      gap: 6px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+      margin-bottom: 20px;
+      overflow-x: auto;
+    }
+
+    .mode-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--muted);
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-size: 13px;
+      white-space: nowrap;
+    }
+
+    .mode-btn.active {
+      background: var(--surface);
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    .view {
+      display: none;
+    }
+
+    .view.active {
+      display: block;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .toolbar label {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .toolbar select {
+      padding: 6px 10px;
+      font-size: 13px;
+      border-radius: 8px;
+    }
+
+    .check-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: var(--muted);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 6px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    /* Chat Stream (Claude/ChatGPT style) */
+    .stream {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      margin-bottom: 20px;
+      min-height: 260px;
+    }
+
+    .turn {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .turn.user {
+      align-items: flex-end;
+    }
+
+    .turn-label {
+      font-size: 11px;
+      color: var(--muted);
+      padding: 0 4px;
+    }
+
+    .bubble {
+      max-width: 88%;
+      padding: 12px 15px;
+      border-radius: 16px;
+      font-size: 14.5px;
+      word-wrap: break-word;
+    }
+
+    .turn.user .bubble {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-bottom-right-radius: 4px;
+    }
+
+    .turn.assistant .bubble {
+      background: transparent;
+      padding-left: 4px;
+      padding-right: 4px;
+      max-width: 100%;
+    }
+
+    .turn-footer {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding-left: 4px;
+      margin-top: 2px;
+    }
+
+    .speak-btn {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .speak-btn:hover {
+      color: var(--text);
+      background: var(--surface);
+    }
+
+    .status-note {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* Classic Composer Box */
+    .composer {
+      display: flex;
+      gap: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 8px 10px;
+      align-items: center;
+    }
+
+    .composer input {
+      flex: 1;
+      background: transparent;
+      border: none;
+      padding: 6px 8px;
+      font-size: 14.5px;
+    }
+
+    .composer input:focus {
+      outline: none;
+    }
+
+    /* Studio Sections */
+    .studio-head h2 {
+      font-size: 18px;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .studio-head p {
+      font-size: 13.5px;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .result-box {
+      margin-top: 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      font-size: 14px;
+    }
+
+    .ok {
+      color: var(--ok);
+      font-weight: 600;
+    }
+
+    .warn {
+      color: var(--warn);
+      font-weight: 500;
+    }
+
+    .shot-list {
+      margin-top: 10px;
+      padding-left: 18px;
+      color: var(--muted);
+      font-size: 13.5px;
+    }
+
+    .shot-list li {
+      margin-bottom: 5px;
+    }
+
+    .gen-img {
+      margin-top: 12px;
+      width: 100%;
+      max-height: 420px;
+      object-fit: cover;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      display: block;
+    }
+
+    code {
+      background: var(--surface);
+      padding: 2px 6px;
+      border-radius: 6px;
+      font-size: 12.5px;
+    }
   </style>
 </head>
 <body>
-  <div class="container">
-    <div class="topbar">
+  <header>
+    <div class="header-inner">
       <div class="brand">
         <img
           src="Screenshot_2026-11-10-20-44-12-81_e5d3893ac03954c6bb675ef2555b879b.jpg"
@@ -90,93 +376,138 @@
         />
         <span>CUC AI</span>
       </div>
-      <div class="stats">
-        <span class="pill" id="creditsBadge">Credits: 50</span>
-        <span class="pill" id="planBadge">Plan Status: Free</span>
-        <button class="btn-pro" id="proBtn" onclick="activatePro()">Upgrade CUC Pro</button>
-        <button onclick="resetState()">Reset</button>
+
+      <div class="header-meta">
+        <span class="tag" id="creditsTag">Credits: 50</span>
+        <span class="tag" id="planTag">Free</span>
+        <button class="btn-pro" id="proBtn" onclick="activatePro()">Upgrade Pro</button>
+        <button onclick="resetAll()">Reset</button>
       </div>
     </div>
+  </header>
 
-    <div class="tabs">
-      <button class="tab active" data-tab="chatPanel" onclick="switchTab('chatPanel', this)">AI Chat &amp; Tools</button>
-      <button class="tab" data-tab="imgPanel" onclick="switchTab('imgPanel', this)">Image Studio (10 Cr)</button>
-      <button class="tab" data-tab="vidPanel" onclick="switchTab('vidPanel', this)">Video Studio (25 Cr)</button>
-    </div>
+  <main>
+    <nav class="mode-bar">
+      <button class="mode-btn active" data-view="chatView" onclick="switchView('chatView', this)">Chat</button>
+      <button class="mode-btn" data-view="imageView" onclick="switchView('imageView', this)">Image (10 Cr)</button>
+      <button class="mode-btn" data-view="videoView" onclick="switchView('videoView', this)">Video (25 Cr)</button>
+    </nav>
 
-    <!-- AI CHAT & TOOLS -->
-    <section class="panel active" id="chatPanel">
-      <h2>CUC AI Assistant</h2>
-      <p class="sub">
-        Ask questions, solve math (e.g. <code>25 * 48 + 120</code>), fix spelling with <code>fix: teh quik brwn fox</code>,
-        or type in Hinglish (e.g. <code>kya haal hai</code>) and listen in Hindi voice.
-      </p>
-
-      <div class="controls-row">
-        <label for="langSelect" class="sub" style="margin:0;">Reply Language:</label>
+    <!-- CHAT VIEW -->
+    <section class="view active" id="chatView">
+      <div class="toolbar">
+        <label for="langSelect">Language</label>
         <select id="langSelect" onchange="savePrefs()">
-          <option value="en-US">English</option>
-          <option value="hi-IN">Hindi (हिन्दी)</option>
-          <option value="hinglish">Hinglish (Roman Hindi + Hindi Voice)</option>
-          <option value="es-ES">Spanish (Español)</option>
-          <option value="fr-FR">French (Français)</option>
-          <option value="de-DE">German (Deutsch)</option>
-          <option value="ja-JP">Japanese (日本語)</option>
-          <option value="ar-SA">Arabic (العربية)</option>
+          <option value="en-IN">English (India)</option>
+          <option value="en-US">English (US)</option>
+          <option value="hi-IN">Hindi</option>
+          <option value="hinglish">Hinglish</option>
+          <option value="es-ES">Spanish</option>
+          <option value="fr-FR">French</option>
+          <option value="de-DE">German</option>
+          <option value="ja-JP">Japanese</option>
         </select>
 
-        <label class="pill" style="cursor:pointer;">
-          <input type="checkbox" id="autoSpeak" checked onchange="savePrefs()" /> Auto Voice
+        <label for="voiceSelect">Voice</label>
+        <select id="voiceSelect" onchange="savePrefs()"></select>
+
+        <label class="check-pill">
+          <input type="checkbox" id="autoSpeak" onchange="savePrefs()" />
+          Auto-speak
         </label>
+
+        <button class="speak-btn" onclick="testVoice()">Test voice</button>
       </div>
 
-      <div class="chat-box" id="chatBox"></div>
+      <div class="stream" id="chatStream"></div>
 
-      <div class="input-row">
-        <input type="text" id="chatInput" placeholder="Write here (English or Hinglish)..." onkeydown="if(event.key==='Enter') sendMessage()" />
-        <button class="btn-primary" onclick="sendMessage()">Send</button>
+      <div class="composer">
+        <input
+          type="text"
+          id="chatInput"
+          placeholder="Message CUC AI (English or Hinglish)..."
+          onkeydown="if(event.key==='Enter') sendMessage()"
+        />
+        <button class="btn-accent" onclick="sendMessage()">Send</button>
       </div>
     </section>
 
-    <!-- IMAGE STUDIO -->
-    <section class="panel" id="imgPanel">
-      <h2>Image Studio</h2>
-      <p class="sub">Costs 10 credits per generation. Connect a real image API to render full artwork.</p>
-      <div class="input-row">
-        <input type="text" id="imgPrompt" placeholder="Describe an image (e.g., cyberpunk city at night)..." />
-        <button class="btn-primary" onclick="generateMedia(10, 'Image', 'imgPrompt', 'imgPreview')">Generate</button>
+    <!-- IMAGE VIEW -->
+    <section class="view" id="imageView">
+      <div class="studio-head">
+        <h2>Image Generation</h2>
+        <p>Describe what you want to see. Uses a free public image endpoint with a clean fallback card.</p>
       </div>
-      <div class="preview-card" id="imgPreview">No image generated yet.</div>
+
+      <div class="composer">
+        <input
+          type="text"
+          id="imgPrompt"
+          placeholder="Describe an image..."
+          onkeydown="if(event.key==='Enter') generateImage()"
+        />
+        <button class="btn-accent" onclick="generateImage()">Generate</button>
+      </div>
+
+      <div class="result-box" id="imgResult">Enter a prompt above to generate an image.</div>
     </section>
 
-    <!-- VIDEO STUDIO -->
-    <section class="panel" id="vidPanel">
-      <h2>Video Studio</h2>
-      <p class="sub">Costs 25 credits per generation. Connect a real video API to render motion clips.</p>
-      <div class="input-row">
-        <input type="text" id="vidPrompt" placeholder="Describe a video scene..." />
-        <button class="btn-primary" onclick="generateMedia(25, 'Video', 'vidPrompt', 'vidPreview')">Generate</button>
+    <!-- VIDEO VIEW -->
+    <section class="view" id="videoView">
+      <div class="studio-head">
+        <h2>Text to Video</h2>
+        <p>Turn a short idea into a structured scene breakdown and director prompt.</p>
       </div>
-      <div class="preview-card" id="vidPreview">No video generated yet.</div>
+
+      <div class="toolbar">
+        <select id="vidStyle" onchange="savePrefs()">
+          <option value="Cinematic">Cinematic</option>
+          <option value="Action Cutscene">Action Cutscene</option>
+          <option value="Anime">Anime</option>
+          <option value="Documentary">Documentary</option>
+        </select>
+
+        <select id="vidDuration" onchange="savePrefs()">
+          <option value="5s">5 seconds</option>
+          <option value="10s">10 seconds</option>
+          <option value="15s">15 seconds</option>
+        </select>
+      </div>
+
+      <div class="composer">
+        <input
+          type="text"
+          id="vidPrompt"
+          placeholder="Describe a video scene..."
+          onkeydown="if(event.key==='Enter') generateVideo()"
+        />
+        <button class="btn-accent" onclick="generateVideo()">Create</button>
+      </div>
+
+      <div class="result-box" id="vidResult">Enter a scene idea above to build a video sequence.</div>
     </section>
-  </div>
+  </main>
 
   <script>
-    const STORAGE_KEY = "cuc_ai_state_v1";
+    const STORAGE_KEY = "cuc_ai_classic_v1";
     const defaultState = {
       credits: 50,
       isPro: false,
       proUntil: null,
-      lang: "en-US",
-      autoSpeak: true
+      lang: "en-IN",
+      voiceName: "",
+      autoSpeak: false,
+      vidStyle: "Cinematic",
+      vidDuration: "10s"
     };
 
     let state = loadState();
+    let voices = [];
 
     function loadState() {
       try {
-        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
-        const merged = { ...defaultState, ...(saved || {}) };
+        const parsed = JSON.parse(localStorage.getItem(STORAGE_KEY));
+        const merged = { ...defaultState, ...(parsed || {}) };
         if (merged.isPro && merged.proUntil && Date.now() > merged.proUntil) {
           merged.isPro = false;
           merged.proUntil = null;
@@ -193,19 +524,19 @@
     }
 
     function renderHeader() {
-      document.getElementById("creditsBadge").textContent = `Credits: ${state.credits}`;
-      const planBadge = document.getElementById("planBadge");
+      document.getElementById("creditsTag").textContent = `Credits: ${state.credits}`;
+      const planTag = document.getElementById("planTag");
       const proBtn = document.getElementById("proBtn");
 
       if (state.isPro) {
         const daysLeft = Math.max(1, Math.ceil((state.proUntil - Date.now()) / (1000 * 60 * 60 * 24)));
-        planBadge.textContent = `Plan Status: CUC Pro (${daysLeft}d left)`;
-        planBadge.className = "pill pro-pill";
-        proBtn.textContent = "CUC Pro Active";
+        planTag.textContent = `Pro (${daysLeft}d)`;
+        planTag.className = "tag pro";
+        proBtn.textContent = "Pro Active";
       } else {
-        planBadge.textContent = "Plan Status: Free";
-        planBadge.className = "pill";
-        proBtn.textContent = "Upgrade CUC Pro";
+        planTag.textContent = "Free";
+        planTag.className = "tag";
+        proBtn.textContent = "Upgrade Pro";
       }
     }
 
@@ -214,184 +545,203 @@
       state.proUntil = Date.now() + 30 * 24 * 60 * 60 * 1000;
       state.credits += 200;
       saveState();
-      appendMessage("CUC Pro activated for 30 days! +200 bonus credits added.", "hi-IN");
+      addMessage("CUC Pro is active for 30 days and 200 credits have been added.", "en-IN");
     }
 
-    function resetState() {
+    function resetAll() {
       state = { ...defaultState };
       saveState();
-      document.getElementById("chatBox").innerHTML = "";
-      initGreeting();
+      syncControls();
+      document.getElementById("chatStream").innerHTML = "";
+      addGreeting();
     }
 
     function savePrefs() {
       state.lang = document.getElementById("langSelect").value;
+      state.voiceName = document.getElementById("voiceSelect").value;
       state.autoSpeak = document.getElementById("autoSpeak").checked;
+      state.vidStyle = document.getElementById("vidStyle").value;
+      state.vidDuration = document.getElementById("vidDuration").value;
       saveState();
     }
 
-    function switchTab(tabId, btnEl) {
-      document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
-      document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
-      btnEl.classList.add("active");
-      document.getElementById(tabId).classList.add("active");
+    function syncControls() {
+      document.getElementById("langSelect").value = state.lang;
+      document.getElementById("autoSpeak").checked = state.autoSpeak;
+      document.getElementById("vidStyle").value = state.vidStyle;
+      document.getElementById("vidDuration").value = state.vidDuration;
+      populateVoices();
     }
 
-    function speakText(text, langMode) {
+    function switchView(viewId, btn) {
+      document.querySelectorAll(".mode-btn").forEach(b => b.classList.remove("active"));
+      document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+      btn.classList.add("active");
+      document.getElementById(viewId).classList.add("active");
+    }
+
+    function populateVoices() {
       if (!("speechSynthesis" in window)) return;
-      window.speechSynthesis.cancel();
-      const utter = new SpeechSynthesisUtterance(text);
-      utter.lang = langMode === "hinglish" ? "hi-IN" : langMode;
-      window.speechSynthesis.speak(utter);
+      voices = window.speechSynthesis.getVoices() || [];
+      const select = document.getElementById("voiceSelect");
+      if (!select) return;
+
+      select.innerHTML = "";
+      const autoOption = document.createElement("option");
+      autoOption.value = "";
+      autoOption.textContent = "Default natural";
+      select.appendChild(autoOption);
+
+      voices.forEach(v => {
+        const opt = document.createElement("option");
+        opt.value = v.name;
+        opt.textContent = `${v.name} (${v.lang})`;
+        select.appendChild(opt);
+      });
+
+      if (state.voiceName && voices.some(v => v.name === state.voiceName)) {
+        select.value = state.voiceName;
+      } else {
+        select.value = "";
+      }
     }
 
-    function appendMessage(text, voiceLang = null, isUser = false) {
-      const box = document.getElementById("chatBox");
-      const div = document.createElement("div");
-      div.className = "msg" + (isUser ? " user" : "");
-      div.textContent = text;
+    function pickVoice(targetLang) {
+      if (!voices.length && "speechSynthesis" in window) {
+        voices = window.speechSynthesis.getVoices() || [];
+      }
+      if (state.voiceName) {
+        const found = voices.find(v => v.name === state.voiceName);
+        if (found) return found;
+      }
+      const prefix = (targetLang || "en-IN").split("-")[0].toLowerCase();
+      return (
+        voices.find(v => v.lang.toLowerCase().startsWith(prefix) && /natural|neural|google|india|hindi/i.test(v.name)) ||
+        voices.find(v => v.lang.toLowerCase().startsWith(prefix)) ||
+        voices[0] ||
+        null
+      );
+    }
+
+    function speak(text, langMode = null, noteEl = null) {
+      if (!("speechSynthesis" in window)) {
+        if (noteEl) noteEl.textContent = "Speech synthesis not supported here.";
+        return;
+      }
+      const mode = langMode || state.lang;
+      const targetLang = mode === "hinglish" ? "en-IN" : mode;
+      const chosenVoice = pickVoice(targetLang);
+
+      window.speechSynthesis.cancel();
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.lang = chosenVoice ? chosenVoice.lang : targetLang;
+      if (chosenVoice) utterance.voice = chosenVoice;
+      utterance.rate = 0.96;
+      utterance.pitch = 1.0;
+
+      utterance.onstart = () => {
+        if (noteEl) noteEl.textContent = `Speaking (${utterance.lang})`;
+      };
+      utterance.onend = () => {
+        if (noteEl) noteEl.textContent = "";
+      };
+      utterance.onerror = (e) => {
+        if (noteEl) noteEl.textContent = `Voice unavailable (${e.error || "check device TTS"})`;
+      };
+
+      setTimeout(() => {
+        try {
+          window.speechSynthesis.speak(utterance);
+        } catch {
+          if (noteEl) noteEl.textContent = "Unable to play voice.";
+        }
+      }, 30);
+    }
+
+    function testVoice() {
+      const stream = document.getElementById("chatStream");
+      const note = document.createElement("div");
+      note.className = "status-note";
+      stream.appendChild(note);
+      speak("CUC AI voice test.", state.lang, note);
+    }
+
+    function addMessage(text, voiceLang = null, isUser = false) {
+      const stream = document.getElementById("chatStream");
+      const turn = document.createElement("div");
+      turn.className = "turn " + (isUser ? "user" : "assistant");
+
+      const label = document.createElement("div");
+      label.className = "turn-label";
+      label.textContent = isUser ? "You" : "CUC AI";
+
+      const bubble = document.createElement("div");
+      bubble.className = "bubble";
+      bubble.textContent = text;
+
+      turn.appendChild(label);
+      turn.appendChild(bubble);
 
       if (!isUser) {
-        const actions = document.createElement("div");
-        actions.className = "msg-actions";
+        const footer = document.createElement("div");
+        footer.className = "turn-footer";
+
         const speakBtn = document.createElement("button");
-        speakBtn.className = "mini-btn";
+        speakBtn.className = "speak-btn";
         speakBtn.textContent = "🔊 Speak";
-        speakBtn.onclick = () => speakText(text, voiceLang || state.lang);
-        actions.appendChild(speakBtn);
-        div.appendChild(actions);
+
+        const note = document.createElement("span");
+        note.className = "status-note";
+
+        speakBtn.onclick = () => speak(text, voiceLang || state.lang, note);
+
+        footer.appendChild(speakBtn);
+        footer.appendChild(note);
+        turn.appendChild(footer);
 
         if (state.autoSpeak) {
-          speakText(text, voiceLang || state.lang);
+          speak(text, voiceLang || state.lang, note);
         }
       }
 
-      box.appendChild(div);
-      box.scrollTop = box.scrollHeight;
+      stream.appendChild(turn);
+      turn.scrollIntoView({ behavior: "smooth", block: "end" });
     }
 
     function isHinglish(str) {
-      const tokens = str.toLowerCase().split(/\W+/);
-      const hinglishWords = [
+      const words = str.toLowerCase().split(/\W+/);
+      const markers = [
         "kya", "hai", "hain", "kaise", "kaun", "kahan", "kyun", "mera", "meri", "tum",
         "aap", "main", "hum", "aur", "nhi", "nahi", "haan", "btao", "batao", "karo",
-        "karna", "tha", "thi", "the", "liye", "se", "ko", "mein", "pe", "bhai", "yaar"
+        "karna", "tha", "thi", "the", "liye", "se", "ko", "mein", "pe", "bhai", "yaar", "banao"
       ];
-      return tokens.some(t => hinglishWords.includes(t));
+      return words.some(w => markers.includes(w));
     }
 
-    function buildReply(rawInput) {
-      const trimmed = rawInput.trim();
-      const lower = trimmed.toLowerCase();
+    function replyFor(raw) {
+      const text = raw.trim();
+      const lower = text.toLowerCase();
 
       if (lower.startsWith("fix:")) {
-        const sampleFixes = {
+        const map = {
           "teh": "the", "quik": "quick", "brwn": "brown", "recieve": "receive",
           "definately": "definitely", "seperate": "separate", "thier": "their"
         };
-        let fixed = trimmed.slice(4).trim();
-        Object.entries(sampleFixes).forEach(([bad, good]) => {
-          fixed = fixed.replace(new RegExp(`\\b${bad}\\b`, "gi"), good);
+        let cleaned = text.slice(4).trim();
+        Object.entries(map).forEach(([wrong, right]) => {
+          cleaned = cleaned.replace(new RegExp(`\\b${wrong}\\b`, "gi"), right);
         });
-        return { text: `Fixed text: ${fixed}`, voiceLang: "en-US" };
+        return { text: cleaned, voiceLang: "en-IN" };
       }
 
-      if (/^[0-9+\-*/().\s]+$/.test(trimmed) && /[+\-*/]/.test(trimmed)) {
+      if (/^[0-9+\-*/().\s]+$/.test(text) && /[+\-*/]/.test(text)) {
         try {
-          const result = Function(`"use strict"; return (${trimmed})`)();
-          if (typeof result === "number" && Number.isFinite(result)) {
-            return { text: `${trimmed} = ${result}`, voiceLang: state.lang };
+          const val = Function(`"use strict"; return (${text})`)();
+          if (typeof val === "number" && Number.isFinite(val)) {
+            return { text: `${text} = ${val}`, voiceLang: state.lang };
           }
         } catch {}
       }
 
-      const hinglishDetected = state.lang === "hinglish" || isHinglish(lower);
-
-      if (hinglishDetected) {
-        if (lower.includes("haal") || lower.includes("kaise")) {
-          return {
-            text: "Main bilkul badhiya hoon! Aap batao, aaj kya madad chahiye?",
-            voiceLang: "hi-IN"
-          };
-        }
-        if (lower.includes("naam")) {
-          return {
-            text: "Mera naam CUC AI hai. Main aapki help karne ke liye yahan hoon.",
-            voiceLang: "hi-IN"
-          };
-        }
-        return {
-          text: `Aapne likha: "${trimmed}". Abhi main demo mode mein hoon—full smart answers ke liye real AI API jodni hogi.`,
-          voiceLang: "hi-IN"
-        };
-      }
-
-      if (state.lang === "hi-IN") {
-        return {
-          text: `आपने पूछा: "${trimmed}"। बेहतर और स्मार्ट जवाबों के लिए इसमें असली AI API जोड़नी होगी।`,
-          voiceLang: "hi-IN"
-        };
-      }
-
-      return {
-        text: `You asked: "${trimmed}". Connect a real AI API to get full dynamic responses in your selected language.`,
-        voiceLang: state.lang
-      };
-    }
-
-    function sendMessage() {
-      const input = document.getElementById("chatInput");
-      const val = input.value.trim();
-      if (!val) return;
-      appendMessage(val, null, true);
-      input.value = "";
-      const reply = buildReply(val);
-      appendMessage(reply.text, reply.voiceLang, false);
-    }
-
-    function generateMedia(cost, label, inputId, previewId) {
-      const promptEl = document.getElementById(inputId);
-      const previewEl = document.getElementById(previewId);
-      const prompt = promptEl.value.trim();
-
-      if (!prompt) {
-        previewEl.innerHTML = `Please enter a prompt for ${label} generation first.`;
-        return;
-      }
-      if (state.credits < cost) {
-        previewEl.innerHTML = `Not enough credits (${cost} required). Click <b>Upgrade CUC Pro</b> or <b>Reset</b>.`;
-        return;
-      }
-
-      state.credits -= cost;
-      saveState();
-      previewEl.innerHTML = `
-        <span class="ok-text">${label} Preview Created (-${cost} Credits)</span><br/>
-        Prompt: <b>${escapeHtml(prompt)}</b><br/>
-        Status: Demo placeholder ready. Connect a real ${label.toLowerCase()} API to render actual files.
-      `;
-    }
-
-    function escapeHtml(str) {
-      return str
-        .replaceAll("&", "&amp;")
-        .replaceAll("<", "&lt;")
-        .replaceAll(">", "&gt;")
-        .replaceAll('"', "&quot;");
-    }
-
-    function initGreeting() {
-      appendMessage(
-        "Hello! I am CUC AI. Ask a question, do math, or type in Hinglish and listen in Hindi voice.",
-        "en-US",
-        false
-      );
-    }
-
-    document.getElementById("langSelect").value = state.lang;
-    document.getElementById("autoSpeak").checked = state.autoSpeak;
-    renderHeader();
-    initGreeting();
-  </script>
-</body>
-</html>
+      const hinglish = state.lang === "hinglish" || isHinglish(lower);
+      if
